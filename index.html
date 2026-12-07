@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241b2d">
+  <meta name="description" content="Un pequeño jardín digital para Mafer.">
+  <title>Un jardín para Mafer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paris-bg" aria-hidden="true"></div>
+  <div class="photo-shade" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Un jardín para Mafer">
+      <svg class="icon"><use href="#i-flower"/></svg>
+      <span>Para Mafer</span>
+    </a>
+    <a class="top-link" href="#carta">Nuestra historia <svg class="icon small"><use href="#i-arrow"/></svg></a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Un detalle hecho con cariño</p>
+        <h1>Un jardín<br><em>para ti, Mafer</em></h1>
+        <p class="intro">Hay lugares que parecen sacados de un sueño, pero ninguno se compara con el lugar que has encontrado en mi corazón.</p>
+        <a class="primary-link" href="#jardin">Entrar al jardín <svg class="icon"><use href="#i-arrow-down"/></svg></a>
+      </div>
+
+      <div class="hero-characters" aria-label="Ladybug y Cat Noir acompañan la escena de París">
+        <img class="character ladybug" src="assets/ladybug.svg" alt="Ilustración decorativa de Ladybug">
+        <img class="character catnoir" src="assets/catnoir.svg" alt="Ilustración decorativa de Cat Noir">
+      </div>
+      <div class="scroll-cue"><span></span> DESLIZA PARA DESCUBRIR</div>
+    </section>
+
+    <section class="section garden-section" id="jardin">
+      <div class="section-heading">
+        <p class="eyebrow dark"><span></span> Hecho especialmente para ti</p>
+        <h2>Un jardín que <em>florece por ti</em></h2>
+        <p>Cada flor guarda algo que quiero decirte. Toca las flores para descubrirlo.</p>
+      </div>
+
+      <div class="garden-card">
+        <div class="flower-field" id="flowerField">
+          <button class="flower sunflower" type="button" data-message="Como un girasol busca la luz, yo siempre encuentro algo bonito cuando estoy contigo." aria-label="Girasol">
+            <svg viewBox="0 0 100 120" aria-hidden="true"><g class="petals"><ellipse cx="50" cy="18" rx="10" ry="20"/><ellipse cx="50" cy="18" rx="10" ry="20" transform="rotate(45 50 60)"/><ellipse cx="50" cy="18" rx="10" ry="20" transform="rotate(90 50 60)"/><ellipse cx="50" cy="18" rx="10" ry="20" transform="rotate(135 50 60)"/></g><circle cx="50" cy="60" r="19" class="center"/><path d="M50 80v35" class="stem"/><path d="M50 99q-22-18-30 0 18 15 30 0" class="leaf"/></svg>
+          </button>
+          <button class="flower rose" type="button" data-message="Si pudiera elegir un lugar para quedarme, elegiría cualquier lugar donde estés tú." aria-label="Rosa">
+            <svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 45C17 31 28 3 49 20 61-2 85 14 68 35 91 44 72 66 52 54 36 71 13 54 31 39Z" class="rose-petal"/><path d="M50 57v58" class="stem"/><path d="M50 88q-20-18-31-1 15 19 31 1" class="leaf"/></svg>
+          </button>
+          <button class="flower gerbera" type="button" data-message="Me gusta pensar que la vida se volvió un poquito más bonita desde que llegaste." aria-label="Gerbera">
+            <svg viewBox="0 0 100 120" aria-hidden="true"><g class="gerbera-petals"><ellipse cx="50" cy="18" rx="8" ry="22"/><ellipse cx="50" cy="18" rx="8" ry="22" transform="rotate(45 50 60)"/><ellipse cx="50" cy="18" rx="8" ry="22" transform="rotate(90 50 60)"/><ellipse cx="50" cy="18" rx="8" ry="22" transform="rotate(135 50 60)"/></g><circle cx="50" cy="60" r="15" class="center"/><path d="M50 75v40" class="stem"/><path d="M50 94q-20-17-30 0 16 17 30 0" class="leaf"/></svg>
+          </button>
+          <button class="flower sunflower second" type="button" data-message="Gracias por hacerme sonreír incluso en los días más normales." aria-label="Girasol">
+            <svg viewBox="0 0 100 120" aria-hidden="true"><g class="petals"><ellipse cx="50" cy="18" rx="10" ry="20"/><ellipse cx="50" cy="18" rx="10" ry="20" transform="rotate(45 50 60)"/><ellipse cx="50" cy="18" rx="10" ry="20" transform="rotate(90 50 60)"/><ellipse cx="50" cy="18" rx="10" ry="20" transform="rotate(135 50 60)"/></g><circle cx="50" cy="60" r="19" class="center"/><path d="M50 80v35" class="stem"/><path d="M50 99q-22-18-30 0 18 15 30 0" class="leaf"/></svg>
+          </button>
+        </div>
+        <div class="flower-message" aria-live="polite">
+          <svg class="icon"><use href="#i-sparkle"/></svg>
+          <span id="flowerMessage">Elige una flor y descubre su mensaje.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section counter-section">
+      <div class="counter-content">
+        <p class="eyebrow dark"><span></span> 12 de noviembre de 2026</p>
+        <h2>Un mes de <em>nosotras</em></h2>
+        <p>Y todo lo bonito que todavía nos queda por vivir.</p>
+        <div class="countdown" aria-label="Cuenta regresiva">
+          <div><strong id="days">00</strong><span>DÍAS</span></div>
+          <div><strong id="hours">00</strong><span>HORAS</span></div>
+          <div><strong id="minutes">00</strong><span>MINUTOS</span></div>
+          <div><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+        </div>
+        <p class="counter-caption" id="counterCaption">Cuenta regresiva para nuestro primer mes.</p>
+      </div>
+    </section>
+
+    <section class="section letter-section" id="carta">
+      <div class="letter-card">
+        <div class="letter-icon"><svg class="icon"><use href="#i-envelope"/></svg></div>
+        <p class="eyebrow dark"><span></span> Unas palabras para ti</p>
+        <h2>Hay algo que <em>quiero decirte</em></h2>
+        <p class="letter-subtitle">Preparé esta pequeña carta para que la leas cuando quieras.</p>
+        <button class="open-letter" id="openLetter" type="button" aria-expanded="false">
+          <svg class="icon"><use href="#i-mail-open"/></svg>
+          <span class="envelope-label">Abrir mi carta</span>
+        </button>
+        <article class="letter-content" id="letterContent" hidden>
+          <p>Mafer,</p>
+          <p>No sé cómo explicarlo exactamente, pero desde que llegaste hay muchas cosas pequeñas que se sienten diferentes. Me gusta hablar contigo, compartir mis días y saber que, incluso a la distancia, podemos hacernos sentir cerca.</p>
+          <p>Este primer mes es solo el comienzo. Quiero seguir conociéndote, reír contigo, apoyarte y crear muchos recuerdos juntas. No necesito que todo sea perfecto; me basta con que sigamos eligiéndonos.</p>
+          <p>Gracias por llegar a mi vida y por hacerla más bonita.</p>
+          <p class="signature">Con mucho cariño, para ti.</p>
+          <div class="letter-flower"><svg class="icon"><use href="#i-flower"/></svg></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-note">
+      <svg class="icon"><use href="#i-heart"/></svg>
+      <p>Mi lugar favorito siempre será donde estés tú.</p>
+      <button id="heartRain" class="surprise-button" type="button">Una pequeña sorpresa <svg class="icon"><use href="#i-sparkle"/></svg></button>
+      <p id="surpriseResponse" class="surprise-response" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>Hecho con cariño para Mafer <svg class="icon small"><use href="#i-flower"/></svg></footer>
+  <div id="toast" class="toast" role="status"></div>
+
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 12c-5-7-9-1-4 2-6 1-3 8 2 4 0 6 7 6 5 0 5 4 9-3 3-4 5-3 1-9-4-2Z"/><circle cx="12" cy="12" r="2.2"/><path d="M12 18v5m0-2c-3-3-5-2-6-1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-6 7 6 7-6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 12l-7.2 1.8L12 21l-1.8-7.2L3 12l7.2-2.8L12 2Z"/><path d="m19 14 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></symbol>
+    <symbol id="i-envelope" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></symbol>
+    <symbol id="i-mail-open" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z"/><path d="m3 10 9 7 9-7M12 17v3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>
