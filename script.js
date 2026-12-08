@@ -3,14 +3,18 @@
   "use strict";
 
   document.addEventListener("DOMContentLoaded", () => {
+
     const $ = id => document.getElementById(id);
 
-    // Comprobar que el HTML contiene los elementos necesarios.
+    // ELEMENTOS PRINCIPALES
+    const welcome = $("welcome");
+    const puzzle = $("puzzle");
+    const letter = $("letter");
+    const flowers = $("flowers");
+
+    const scenes = [welcome, puzzle, letter, flowers];
+
     const required = [
-      "welcome",
-      "puzzle",
-      "letter",
-      "flowers",
       "startBtn",
       "puzzleBoard",
       "puzzleStatus",
@@ -26,58 +30,68 @@
     const missing = required.filter(id => !$(id));
 
     if (missing.length) {
-      console.error("Faltan elementos en index.html:", missing);
+      console.error("Faltan elementos del HTML:", missing);
       return;
     }
 
-    // CAMBIO DE ESCENAS
-    const scenes = ["welcome", "puzzle", "letter", "flowers"];
-
-    function showScene(id) {
-      scenes.forEach(scene => {
-        $(scene).classList.toggle("active", scene === id);
+    function showScene(scene) {
+      scenes.forEach(item => {
+        item.classList.toggle("active", item === scene);
       });
     }
 
-    // ANIMACIÓN DEL TÍTULO
-    document.querySelectorAll("#welcomeTitle span").forEach((letter, i) => {
-      letter.style.setProperty("--i", i + 1);
-    });
 
-    // ROMPECABEZAS 4 x 4
+    // ==========================================
+    // 1. BIENVENIDA
+    // ==========================================
+
+    document.querySelectorAll("#welcomeTitle span")
+      .forEach((letter, index) => {
+        letter.style.setProperty("--i", index + 1);
+      });
+
+
+    // ==========================================
+    // 2. ROMPECABEZAS DE MIRACULOUS
+    // ==========================================
+
     const board = $("puzzleBoard");
-    const totalPieces = 16;
+    const SIZE = 4;
+    const TOTAL = SIZE * SIZE;
+
+    const puzzleImage = "./assets/miraculous-puzzle.jpg";
 
     let pieces = [];
-    let selectedPiece = null;
-    let puzzleCompleted = false;
+    let selected = null;
+    let completed = false;
+    let transitionTimer = null;
 
-    function shufflePuzzle() {
+    function shufflePieces() {
       pieces = Array.from(
-        { length: totalPieces },
-        (_, i) => i
+        { length: TOTAL },
+        (_, index) => index
       );
 
-      // Mezcla aleatoria.
-      for (let i = pieces.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+      // Mezcla más difícil mediante intercambios.
+      for (let i = 0; i < 100; i++) {
+        const a = Math.floor(Math.random() * TOTAL);
+        const b = Math.floor(Math.random() * TOTAL);
 
-        [pieces[i], pieces[j]] = [
-          pieces[j],
-          pieces[i]
+        [pieces[a], pieces[b]] = [
+          pieces[b],
+          pieces[a]
         ];
       }
 
-      // Evitar que aparezca resuelto.
-      if (pieces.every((piece, i) => piece === i)) {
+      if (pieces.every((piece, index) => piece === index)) {
         [pieces[0], pieces[1]] = [pieces[1], pieces[0]];
       }
 
-      selectedPiece = null;
-      puzzleCompleted = false;
+      selected = null;
+      completed = false;
 
       $("puzzleStatus").textContent =
-        "16 piezas · toca una pieza y después otra para intercambiarlas";
+        "16 piezas · toca dos piezas para intercambiarlas";
 
       renderPuzzle();
     }
@@ -93,16 +107,20 @@
 
         tile.setAttribute(
           "aria-label",
-          `Pieza ${position + 1}`
+          "Pieza " + (position + 1)
         );
 
-        const column = piece % 4;
-        const row = Math.floor(piece / 4);
+        tile.style.backgroundImage = `url("${puzzleImage}")`;
+
+        const row = Math.floor(piece / SIZE);
+        const column = piece % SIZE;
+
+        tile.style.backgroundSize = "400% 400%";
 
         tile.style.backgroundPosition =
-          `${column * 33.3333}% ${row * 33.3333}%`;
+          `${column * 100 / 3}% ${row * 100 / 3}%`;
 
-        if (selectedPiece === position) {
+        if (selected === position) {
           tile.classList.add("selected");
         }
 
@@ -119,62 +137,68 @@
     }
 
     function selectPiece(position) {
-      if (puzzleCompleted) return;
+      if (completed) return;
 
-      if (selectedPiece === null) {
-        selectedPiece = position;
+      if (selected === null) {
+        selected = position;
         renderPuzzle();
         return;
       }
 
-      if (selectedPiece === position) {
-        selectedPiece = null;
+      if (selected === position) {
+        selected = null;
         renderPuzzle();
         return;
       }
 
-      // Intercambiar las dos piezas.
-      [pieces[selectedPiece], pieces[position]] = [
-        pieces[position],
-        pieces[selectedPiece]
-      ];
+      // Intercambiar las piezas seleccionadas.
+      const temporary = pieces[selected];
 
-      selectedPiece = null;
+      pieces[selected] = pieces[position];
+      pieces[position] = temporary;
+
+      selected = null;
 
       renderPuzzle();
-
       checkPuzzle();
     }
 
     function checkPuzzle() {
-      const completed = pieces.every(
+      const isComplete = pieces.every(
         (piece, index) => piece === index
       );
 
-      if (!completed) return;
+      if (!isComplete) return;
 
-      puzzleCompleted = true;
+      completed = true;
 
       $("puzzleStatus").textContent =
-        "¡Lo lograste!";
+        "¡Lo armaste!";
 
-      setTimeout(() => {
-        showScene("letter");
+      clearTimeout(transitionTimer);
+
+      transitionTimer = setTimeout(() => {
+        showScene(letter);
       }, 1300);
     }
 
-    // BOTÓN ABRIR SORPRESA
+    // Botón de bienvenida.
     $("startBtn").addEventListener("click", () => {
-      shufflePuzzle();
-      showScene("puzzle");
+      clearTimeout(transitionTimer);
+      shufflePieces();
+      showScene(puzzle);
     });
 
-    // VOLVER A MEZCLAR
+    // Volver a mezclar.
     $("shufflePuzzle").addEventListener("click", () => {
-      shufflePuzzle();
+      shufflePieces();
     });
 
-    // GERBERAS Y AUDIO
+
+    // ==========================================
+    // 3. GERBERAS Y AUDIO
+    // ==========================================
+
     const audio = $("gerberaAudio");
     const bouquet = $("gerberaImage");
 
@@ -182,7 +206,7 @@
       ...document.querySelectorAll(".flower-hotspot")
     ];
 
-    const romanticMessages = [
+    const messages = [
       "Me gustas más de lo que imaginas",
       "Eres el amor de mi vida",
       "Vamos por muchos meses más",
@@ -191,15 +215,15 @@
       "Eres una de mis cosas favoritas"
     ];
 
-    let flowerInterval = null;
+    let flowerTimer = null;
     let audioLoop = true;
+    let audioStarting = false;
 
     function resetFlowers() {
       bouquet.classList.remove("drawn");
 
-      bouquet.style.clipPath =
-        "inset(100% 0 0 0)";
-
+      bouquet.style.transition = "none";
+      bouquet.style.clipPath = "inset(100% 0 0 0)";
       bouquet.style.opacity = "0";
 
       hotspots.forEach(button => {
@@ -215,7 +239,7 @@
     function updateFlowerAnimation() {
       const seconds = audio.currentTime;
 
-      // Dibujar progresivamente el ramo durante los primeros 6 segundos.
+      // Progreso de aparición durante los primeros 6 segundos.
       const progress = Math.min(seconds / 6, 1);
 
       bouquet.style.opacity = progress > 0 ? "1" : "0";
@@ -242,72 +266,90 @@
       }
     }
 
-    async function startFlowerSequence() {
-      if (flowerInterval !== null) {
-        clearInterval(flowerInterval);
+    function stopFlowerTimer() {
+      if (flowerTimer !== null) {
+        clearInterval(flowerTimer);
+        flowerTimer = null;
       }
+    }
 
+    async function playFlowerAudio() {
+      stopFlowerTimer();
       resetFlowers();
+
+      audioStarting = true;
 
       audio.pause();
       audio.currentTime = 0;
 
       try {
         await audio.play();
+
+        audioStarting = false;
+
+        // Sincronización de la animación con el audio.
+        flowerTimer = setInterval(() => {
+          if (!audio.paused) {
+            updateFlowerAnimation();
+          }
+        }, 50);
+
       } catch (error) {
-        console.error("No se pudo reproducir el audio:", error);
+        audioStarting = false;
 
         $("flowerPhrase").textContent =
           "Pulsa Escuchar de nuevo para reproducir el audio";
-      }
 
-      flowerInterval = setInterval(() => {
-        if (!audio.paused) {
-          updateFlowerAnimation();
-        }
-      }, 60);
+        console.error("Error al reproducir el audio:", error);
+      }
     }
 
-    // REPETIR AUDIO Y ANIMACIÓN
-    audio.addEventListener("ended", async () => {
+    // Repetición automática sincronizada.
+    audio.addEventListener("ended", () => {
       if (!audioLoop) return;
 
-      if (!$("flowers").classList.contains("active")) {
+      if (!flowers.classList.contains("active")) {
         return;
       }
 
-      resetFlowers();
+      playFlowerAudio();
+    });
 
-      audio.currentTime = 0;
+    // Pasar de la carta a las flores.
+    $("toFlowers").addEventListener("click", () => {
+      showScene(flowers);
+      playFlowerAudio();
+    });
 
-      try {
-        await audio.play();
-      } catch (error) {
-        console.error("No se pudo repetir el audio:", error);
+    // Escuchar nuevamente.
+    $("playAudio").addEventListener("click", () => {
+      if (flowers.classList.contains("active")) {
+        playFlowerAudio();
       }
     });
 
-    // BOTÓN PARA PASAR A LAS GERBERAS
-    $("toFlowers").addEventListener("click", () => {
-      showScene("flowers");
-      startFlowerSequence();
-    });
 
-    // FRASES AL TOCAR LAS FLORES
+    // ==========================================
+    // 4. FRASES AL TOCAR LAS FLORES
+    // ==========================================
+
     hotspots.forEach(button => {
       button.addEventListener("click", () => {
-        if (!button.classList.contains("ready")) return;
-
-        const index = Number(button.dataset.flower);
-
-        if (!Number.isInteger(index) ||
-            index < 0 ||
-            index >= romanticMessages.length) {
+        if (!button.classList.contains("ready")) {
           return;
         }
 
-        $("flowerPhrase").textContent =
-          romanticMessages[index];
+        const index = Number(button.dataset.flower);
+
+        if (
+          !Number.isInteger(index) ||
+          index < 0 ||
+          index >= messages.length
+        ) {
+          return;
+        }
+
+        $("flowerPhrase").textContent = messages[index];
 
         button.animate(
           [
@@ -322,23 +364,24 @@
             }
           ],
           {
-            duration: 350
+            duration: 350,
+            easing: "ease-out"
           }
         );
       });
     });
 
-    // VOLVER A ESCUCHAR
-    $("playAudio").addEventListener("click", () => {
-      if ($("flowers").classList.contains("active")) {
-        startFlowerSequence();
-      }
-    });
 
-    // ESCENA INICIAL
-    showScene("welcome");
+    // ==========================================
+    // 5. INICIO
+    // ==========================================
 
-    console.log("Jardín para Mafer: script cargado correctamente");
+    showScene(welcome);
+
+    console.log(
+      "Jardín para Mafer: todos los controles están preparados."
+    );
+
   });
+
 })();
-    
