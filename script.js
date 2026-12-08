@@ -2,312 +2,343 @@
 (() => {
   "use strict";
 
-  const $ = id => document.getElementById(id);
+  document.addEventListener("DOMContentLoaded", () => {
+    const $ = id => document.getElementById(id);
 
-  const sceneIds = ["welcome", "puzzle", "letter", "flowers"];
-
-  const show = id => {
-    sceneIds.forEach(name => {
-      $(name).classList.toggle("active", name === id);
-    });
-  };
-
-  // ROMPECABEZAS 4 x 4
-  const board = $("puzzleBoard");
-  const total = 16;
-
-  let order = [];
-  let selected = null;
-  let solved = false;
-
-  function makePuzzle() {
-    order = Array.from(
-      { length: total },
-      (_, i) => i
-    );
-
-    do {
-      for (let i = order.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-
-        [order[i], order[j]] = [
-          order[j],
-          order[i]
-        ];
-      }
-    } while (order.every((v, i) => v === i));
-
-    selected = null;
-    solved = false;
-
-    $("puzzleStatus").textContent =
-      "16 piezas · toca una pieza y luego otra";
-
-    drawPuzzle();
-  }
-
-  function drawPuzzle() {
-    board.replaceChildren();
-
-    order.forEach((piece, position) => {
-      const tile = document.createElement("button");
-
-      tile.type = "button";
-      tile.className = "puzzle-piece";
-
-      tile.setAttribute(
-        "aria-label",
-        `Pieza ${position + 1}`
-      );
-
-      tile.style.backgroundPosition =
-        `${(piece % 4) * 33.3333}% ${Math.floor(piece / 4) * 33.3333}%`;
-
-      if (selected === position) {
-        tile.classList.add("selected");
-      }
-
-      if (piece === position) {
-        tile.classList.add("correct");
-      }
-
-      tile.addEventListener("click", () => {
-        tapTile(position);
-      });
-
-      board.appendChild(tile);
-    });
-  }
-
-  function tapTile(position) {
-    if (solved) return;
-
-    if (selected === null) {
-      selected = position;
-      drawPuzzle();
-      return;
-    }
-
-    if (selected === position) {
-      selected = null;
-      drawPuzzle();
-      return;
-    }
-
-    [
-      order[selected],
-      order[position]
-    ] = [
-      order[position],
-      order[selected]
+    // Comprobar que el HTML contiene los elementos necesarios.
+    const required = [
+      "welcome",
+      "puzzle",
+      "letter",
+      "flowers",
+      "startBtn",
+      "puzzleBoard",
+      "puzzleStatus",
+      "shufflePuzzle",
+      "toFlowers",
+      "gerberaAudio",
+      "gerberaImage",
+      "flowerMessage",
+      "flowerPhrase",
+      "playAudio"
     ];
 
-    selected = null;
-    drawPuzzle();
+    const missing = required.filter(id => !$(id));
 
-    if (order.every((piece, index) => piece === index)) {
-      solved = true;
-
-      $("puzzleStatus").textContent =
-        "¡Lo lograste! Sabía que podrías armarlo";
-
-      setTimeout(() => {
-        show("letter");
-      }, 1300);
-    }
-  }
-
-  // BOTONES Y TRANSICIONES
-
-  $("startBtn").addEventListener("click", () => {
-    makePuzzle();
-    show("puzzle");
-  });
-
-  $("shufflePuzzle").addEventListener(
-    "click",
-    makePuzzle
-  );
-
-  $("toFlowers").addEventListener("click", () => {
-    show("flowers");
-    startFlowerSequence();
-  });
-
-  // GERBERAS Y AUDIO
-
-  const audio = $("gerberaAudio");
-  const flowerImage = $("gerberaImage");
-  const phrase = $("flowerPhrase");
-
-  const messages = [
-    "Me gustas más de lo que imaginas",
-    "Eres el amor de mi vida",
-    "Vamos por muchos meses más",
-    "Te amo con todo mi corazón",
-    "Quiero seguir eligiéndote cada día",
-    "Eres una de mis cosas favoritas"
-  ];
-
-  let flowerTimer = null;
-  let audioLoop = true;
-
-  function syncFlowerDrawing() {
-    const t = audio.currentTime;
-
-    if (t >= 6) {
-      flowerImage.classList.add("drawn");
-
-      document
-        .querySelectorAll(".flower-hotspot")
-        .forEach(button => {
-          button.classList.add("ready");
-        });
-
-    } else {
-      flowerImage.classList.remove("drawn");
-
-      document
-        .querySelectorAll(".flower-hotspot")
-        .forEach(button => {
-          button.classList.remove("ready");
-        });
-
-      const progress = Math.max(
-        0,
-        Math.min(1, t / 6)
-      );
-
-      flowerImage.style.clipPath =
-        `inset(${100 - progress * 100}% 0 0 0)`;
-
-      flowerImage.style.opacity =
-        progress > 0 ? "1" : "0";
-    }
-
-    if (t >= 9) {
-      $("flowerMessage").textContent =
-        "Estoy enamorada de ti";
-    } else {
-      $("flowerMessage").textContent =
-        "Seis flores para ti";
-    }
-  }
-
-  async function startFlowerSequence() {
-    if (flowerTimer) {
-      clearInterval(flowerTimer);
-    }
-
-    phrase.textContent = "";
-
-    flowerImage.classList.remove("drawn");
-
-    flowerImage.style.clipPath =
-      "inset(100% 0 0 0)";
-
-    flowerImage.style.opacity = "0";
-
-    document
-      .querySelectorAll(".flower-hotspot")
-      .forEach(button => {
-        button.classList.remove("ready");
-      });
-
-    audio.pause();
-    audio.currentTime = 0;
-
-    try {
-      await audio.play();
-    } catch (err) {
-      phrase.textContent =
-        "Toca «Escuchar de nuevo» para escuchar el audio";
-    }
-
-    flowerTimer = setInterval(
-      syncFlowerDrawing,
-      80
-    );
-  }
-
-  // REPETIR AUDIO Y ANIMACIÓN
-
-  audio.addEventListener("ended", async () => {
-    if (
-      !audioLoop ||
-      !$("flowers").classList.contains("active")
-    ) {
+    if (missing.length) {
+      console.error("Faltan elementos en index.html:", missing);
       return;
     }
 
-    phrase.textContent = "";
+    // CAMBIO DE ESCENAS
+    const scenes = ["welcome", "puzzle", "letter", "flowers"];
 
-    flowerImage.classList.remove("drawn");
+    function showScene(id) {
+      scenes.forEach(scene => {
+        $(scene).classList.toggle("active", scene === id);
+      });
+    }
 
-    flowerImage.style.clipPath =
-      "inset(100% 0 0 0)";
+    // ANIMACIÓN DEL TÍTULO
+    document.querySelectorAll("#welcomeTitle span").forEach((letter, i) => {
+      letter.style.setProperty("--i", i + 1);
+    });
 
-    flowerImage.style.opacity = "0";
+    // ROMPECABEZAS 4 x 4
+    const board = $("puzzleBoard");
+    const totalPieces = 16;
 
-    document
-      .querySelectorAll(".flower-hotspot")
-      .forEach(button => {
+    let pieces = [];
+    let selectedPiece = null;
+    let puzzleCompleted = false;
+
+    function shufflePuzzle() {
+      pieces = Array.from(
+        { length: totalPieces },
+        (_, i) => i
+      );
+
+      // Mezcla aleatoria.
+      for (let i = pieces.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [pieces[i], pieces[j]] = [
+          pieces[j],
+          pieces[i]
+        ];
+      }
+
+      // Evitar que aparezca resuelto.
+      if (pieces.every((piece, i) => piece === i)) {
+        [pieces[0], pieces[1]] = [pieces[1], pieces[0]];
+      }
+
+      selectedPiece = null;
+      puzzleCompleted = false;
+
+      $("puzzleStatus").textContent =
+        "16 piezas · toca una pieza y después otra para intercambiarlas";
+
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      board.replaceChildren();
+
+      pieces.forEach((piece, position) => {
+        const tile = document.createElement("button");
+
+        tile.type = "button";
+        tile.className = "puzzle-piece";
+
+        tile.setAttribute(
+          "aria-label",
+          `Pieza ${position + 1}`
+        );
+
+        const column = piece % 4;
+        const row = Math.floor(piece / 4);
+
+        tile.style.backgroundPosition =
+          `${column * 33.3333}% ${row * 33.3333}%`;
+
+        if (selectedPiece === position) {
+          tile.classList.add("selected");
+        }
+
+        if (piece === position) {
+          tile.classList.add("correct");
+        }
+
+        tile.addEventListener("click", () => {
+          selectPiece(position);
+        });
+
+        board.appendChild(tile);
+      });
+    }
+
+    function selectPiece(position) {
+      if (puzzleCompleted) return;
+
+      if (selectedPiece === null) {
+        selectedPiece = position;
+        renderPuzzle();
+        return;
+      }
+
+      if (selectedPiece === position) {
+        selectedPiece = null;
+        renderPuzzle();
+        return;
+      }
+
+      // Intercambiar las dos piezas.
+      [pieces[selectedPiece], pieces[position]] = [
+        pieces[position],
+        pieces[selectedPiece]
+      ];
+
+      selectedPiece = null;
+
+      renderPuzzle();
+
+      checkPuzzle();
+    }
+
+    function checkPuzzle() {
+      const completed = pieces.every(
+        (piece, index) => piece === index
+      );
+
+      if (!completed) return;
+
+      puzzleCompleted = true;
+
+      $("puzzleStatus").textContent =
+        "¡Lo lograste!";
+
+      setTimeout(() => {
+        showScene("letter");
+      }, 1300);
+    }
+
+    // BOTÓN ABRIR SORPRESA
+    $("startBtn").addEventListener("click", () => {
+      shufflePuzzle();
+      showScene("puzzle");
+    });
+
+    // VOLVER A MEZCLAR
+    $("shufflePuzzle").addEventListener("click", () => {
+      shufflePuzzle();
+    });
+
+    // GERBERAS Y AUDIO
+    const audio = $("gerberaAudio");
+    const bouquet = $("gerberaImage");
+
+    const hotspots = [
+      ...document.querySelectorAll(".flower-hotspot")
+    ];
+
+    const romanticMessages = [
+      "Me gustas más de lo que imaginas",
+      "Eres el amor de mi vida",
+      "Vamos por muchos meses más",
+      "Te amo con todo mi corazón",
+      "Quiero seguir eligiéndote cada día",
+      "Eres una de mis cosas favoritas"
+    ];
+
+    let flowerInterval = null;
+    let audioLoop = true;
+
+    function resetFlowers() {
+      bouquet.classList.remove("drawn");
+
+      bouquet.style.clipPath =
+        "inset(100% 0 0 0)";
+
+      bouquet.style.opacity = "0";
+
+      hotspots.forEach(button => {
         button.classList.remove("ready");
       });
 
-    audio.currentTime = 0;
+      $("flowerMessage").textContent =
+        "Seis flores para ti";
 
-    try {
-      await audio.play();
-    } catch (err) {
-      // El usuario puede tocar reproducir nuevamente.
+      $("flowerPhrase").textContent = "";
     }
-  });
 
-  // FRASES AL TOCAR CADA FLOR
+    function updateFlowerAnimation() {
+      const seconds = audio.currentTime;
 
-  document
-    .querySelectorAll(".flower-hotspot")
-    .forEach(button => {
+      // Dibujar progresivamente el ramo durante los primeros 6 segundos.
+      const progress = Math.min(seconds / 6, 1);
 
+      bouquet.style.opacity = progress > 0 ? "1" : "0";
+
+      bouquet.style.clipPath =
+        `inset(${100 - progress * 100}% 0 0 0)`;
+
+      // Al llegar al segundo 6 se habilitan las flores.
+      if (seconds >= 6) {
+        bouquet.classList.add("drawn");
+
+        hotspots.forEach(button => {
+          button.classList.add("ready");
+        });
+      }
+
+      // Mensaje desde el segundo 9.
+      if (seconds >= 9) {
+        $("flowerMessage").textContent =
+          "Estoy enamorada de ti";
+      } else {
+        $("flowerMessage").textContent =
+          "Seis flores para ti";
+      }
+    }
+
+    async function startFlowerSequence() {
+      if (flowerInterval !== null) {
+        clearInterval(flowerInterval);
+      }
+
+      resetFlowers();
+
+      audio.pause();
+      audio.currentTime = 0;
+
+      try {
+        await audio.play();
+      } catch (error) {
+        console.error("No se pudo reproducir el audio:", error);
+
+        $("flowerPhrase").textContent =
+          "Pulsa Escuchar de nuevo para reproducir el audio";
+      }
+
+      flowerInterval = setInterval(() => {
+        if (!audio.paused) {
+          updateFlowerAnimation();
+        }
+      }, 60);
+    }
+
+    // REPETIR AUDIO Y ANIMACIÓN
+    audio.addEventListener("ended", async () => {
+      if (!audioLoop) return;
+
+      if (!$("flowers").classList.contains("active")) {
+        return;
+      }
+
+      resetFlowers();
+
+      audio.currentTime = 0;
+
+      try {
+        await audio.play();
+      } catch (error) {
+        console.error("No se pudo repetir el audio:", error);
+      }
+    });
+
+    // BOTÓN PARA PASAR A LAS GERBERAS
+    $("toFlowers").addEventListener("click", () => {
+      showScene("flowers");
+      startFlowerSequence();
+    });
+
+    // FRASES AL TOCAR LAS FLORES
+    hotspots.forEach(button => {
       button.addEventListener("click", () => {
+        if (!button.classList.contains("ready")) return;
+
         const index = Number(button.dataset.flower);
 
-        phrase.textContent = messages[index];
+        if (!Number.isInteger(index) ||
+            index < 0 ||
+            index >= romanticMessages.length) {
+          return;
+        }
+
+        $("flowerPhrase").textContent =
+          romanticMessages[index];
 
         button.animate(
           [
             {
-              transform:
-                "translate(-50%,-50%) scale(1)"
+              transform: "translate(-50%, -50%) scale(1)"
             },
             {
-              transform:
-                "translate(-50%,-50%) scale(1.18)"
+              transform: "translate(-50%, -50%) scale(1.2)"
             },
             {
-              transform:
-                "translate(-50%,-50%) scale(1)"
+              transform: "translate(-50%, -50%) scale(1)"
             }
           ],
           {
-            duration: 360
+            duration: 350
           }
         );
       });
     });
 
-  // VOLVER A ESCUCHAR
+    // VOLVER A ESCUCHAR
+    $("playAudio").addEventListener("click", () => {
+      if ($("flowers").classList.contains("active")) {
+        startFlowerSequence();
+      }
+    });
 
-  $("playAudio").addEventListener(
-    "click",
-    startFlowerSequence
-  );
+    // ESCENA INICIAL
+    showScene("welcome");
 
-  // ESCENA INICIAL
-
-  show("welcome");
-
-  console.info("Jardín para Mafer: listo");
-
+    console.log("Jardín para Mafer: script cargado correctamente");
+  });
 })();
+    
