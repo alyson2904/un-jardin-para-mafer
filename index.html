@@ -1,70 +1,241 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171729"><title>Nuestro primer mes</title>
-<link rel="stylesheet" href="./styles.css?v=3">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171729">
+  <meta name="description" content="Una pequeña sorpresa hecha con cariño">
+  <title>Nuestro primer mes</title>
+
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
+
 <body>
 <main id="app">
-  <section class="scene paris-scene active" id="welcome" aria-label="Bienvenida">
+
+  <!-- BIENVENIDA: PARÍS -->
+  <section class="scene paris-scene active"
+           id="welcome"
+           aria-label="Bienvenida">
+
     <div class="paris-shade"></div>
+
     <div class="welcome-copy">
       <p class="eyebrow">12 · 11 · 2026</p>
-      <h1 id="welcomeTitle"><span>N</span><span>u</span><span>e</span><span>s</span><span>t</span><span>r</span><span>o</span><i></i><span>p</span><span>r</span><span>i</span><span>m</span><span>e</span><span>r</span><i></i><span>m</span><span>e</span><span>s</span></h1>
+
+      <h1 id="welcomeTitle">
+        <span>N</span><span>u</span><span>e</span><span>s</span>
+        <span>t</span><span>r</span><span>o</span><i></i>
+        <span>p</span><span>r</span><span>i</span><span>m</span>
+        <span>e</span><span>r</span><i></i>
+        <span>m</span><span>e</span><span>s</span>
+      </h1>
+
       <p class="welcome-sub">Hice algo especial para ti</p>
-      <button type="button" class="primary" id="startBtn">Abrir sorpresa</button>
+
+      <button type="button" class="primary" id="startBtn">
+        Abrir sorpresa
+      </button>
     </div>
   </section>
 
-  <section class="scene paris-scene puzzle-scene" id="puzzle" aria-label="Rompecabezas de Miraculous">
+
+  <!-- ROMPECABEZAS DE MIRACULOUS -->
+  <section class="scene paris-scene puzzle-scene"
+           id="puzzle"
+           aria-label="Rompecabezas de Miraculous">
+
     <div class="paris-shade"></div>
+
     <div class="puzzle-wrap">
+
       <p class="eyebrow">Una sorpresa para ti</p>
-      <h2>Como sé que te gusta Miraculous: Las aventuras de Ladybug, te hice esto</h2>
-      <p class="puzzle-help">Arma la imagen tocando dos piezas para intercambiarlas</p>
-      <div id="puzzleBoard" class="puzzle-board" aria-label="Rompecabezas de 16 piezas"></div>
-      <p id="puzzleStatus" class="puzzle-status" aria-live="polite">16 piezas · toca una pieza y luego otra</p>
-      <button type="button" id="shufflePuzzle" class="secondary">Mezclar de nuevo</button>
+
+      <h2>
+        Como sé que te gusta Miraculous: Las aventuras de Ladybug,
+        te hice esto
+      </h2>
+
+      <p class="puzzle-help">
+        Arma la imagen tocando dos piezas para intercambiarlas
+      </p>
+
+      <div id="puzzleBoard"
+           class="puzzle-board"
+           aria-label="Rompecabezas de 16 piezas">
+      </div>
+
+      <p id="puzzleStatus"
+         class="puzzle-status"
+         aria-live="polite">
+        16 piezas · toca una pieza y luego otra
+      </p>
+
+      <button type="button"
+              id="shufflePuzzle"
+              class="secondary">
+        Mezclar de nuevo
+      </button>
+
     </div>
   </section>
 
-  <section class="scene letter-scene" id="letter" aria-label="Carta">
+
+  <!-- CARTA -->
+  <section class="scene letter-scene"
+           id="letter"
+           aria-label="Carta">
+
     <div class="letter-backdrop"></div>
+
     <article class="letter-paper">
-      <p class="letter-kicker">Una carta para ti</p><h2>Para ti, mi amor</h2>
+
+      <p class="letter-kicker">Una carta para ti</p>
+
+      <h2>Para ti, mi amor</h2>
+
       <div class="letter-body">
-        <p>Quiero regalarte algo más que estas palabras. Quiero ofrecerte mi cariño, mi paciencia, mi tiempo y esa parte de mí que siempre va a querer verte feliz.</p>
-        <p>Quizá no siempre encuentre las palabras exactas para demostrarte todo lo que siento, pero quiero que sepas que conmigo puedes ser tú, sin esconder tus días malos, tus miedos o tus inseguridades. No tienes que fingir que todo está bien, ni ser fuerte todo el tiempo. Si alguna vez el mundo se siente demasiado pesado, me gustaría poder ser ese pequeño lugar donde puedas descansar.</p>
-        <p>Quiero llenarte de detalles, escucharte incluso cuando no sepas cómo explicar lo que sientes, celebrar tus alegrías y acompañarte en los días en los que no tengas tantas ganas de sonreír.</p>
-        <p>No te prometo que todos los días serán perfectos, pero sí quiero darte un cariño sincero, de esos que no se van cuando las cosas se complican. Quiero cuidarte sin quitarte tu libertad, apoyarte sin cambiar quién eres y recordarte lo maravillosa que eres, incluso cuando tú misma lo olvides.</p>
-        <p>Y si pudiera pedirle algo a la vida, sería que nunca te falten razones para sentirte amada, que recibas toda la ternura que mereces y que, entre tantas cosas bonitas que todavía te esperan, siempre encuentres motivos para sonreír.</p>
+
+        <p>
+          Quiero regalarte algo más que estas palabras.
+          Quiero ofrecerte mi cariño, mi paciencia, mi tiempo
+          y esa parte de mí que siempre va a querer verte feliz.
+        </p>
+
+        <p>
+          Quizá no siempre encuentre las palabras exactas para
+          demostrarte todo lo que siento, pero quiero que sepas
+          que conmigo puedes ser tú, sin esconder tus días malos,
+          tus miedos o tus inseguridades. No tienes que fingir
+          que todo está bien, ni ser fuerte todo el tiempo.
+          Si alguna vez el mundo se siente demasiado pesado,
+          me gustaría poder ser ese pequeño lugar donde puedas descansar.
+        </p>
+
+        <p>
+          Quiero llenarte de detalles, escucharte incluso cuando
+          no sepas cómo explicar lo que sientes, celebrar tus alegrías
+          y acompañarte en los días en los que no tengas tantas
+          ganas de sonreír.
+        </p>
+
+        <p>
+          No te prometo que todos los días serán perfectos,
+          pero sí quiero darte un cariño sincero, de esos que
+          no se van cuando las cosas se complican. Quiero cuidarte
+          sin quitarte tu libertad, apoyarte sin cambiar quién eres
+          y recordarte lo maravillosa que eres, incluso cuando
+          tú misma lo olvides.
+        </p>
+
+        <p>
+          Y si pudiera pedirle algo a la vida, sería que nunca
+          te falten razones para sentirte amada, que recibas toda
+          la ternura que mereces y que, entre tantas cosas bonitas
+          que todavía te esperan, siempre encuentres motivos
+          para sonreír.
+        </p>
+
       </div>
-      <p class="letter-sign">Con todo mi cariño, para ti.</p>
+
+      <p class="letter-sign">
+        Con todo mi cariño, para ti.
+      </p>
+
     </article>
-    <button type="button" class="primary letter-next" id="toFlowers">Ver algo más</button>
+
+    <button type="button"
+            class="primary letter-next"
+            id="toFlowers">
+      Ver algo más
+    </button>
+
   </section>
 
-  <section class="scene flower-scene" id="flowers" aria-label="Seis gerberas">
+
+  <!-- GERBERAS -->
+  <section class="scene flower-scene"
+           id="flowers"
+           aria-label="Seis gerberas">
+
     <div class="flower-glow"></div>
+
     <div class="flower-content">
+
       <p class="flower-kicker">Unas flores para ti</p>
-      <h2 id="flowerMessage">Seis flores para ti</h2>
+
+      <h2 id="flowerMessage">
+        Seis flores para ti
+      </h2>
+
       <div class="real-bouquet" id="realBouquet">
-        <img src="assets/gerberas-realistas.png" alt="Seis gerberas de distintos tonos" id="gerberaImage">
-        <button class="flower-hotspot hot-1" data-flower="0" aria-label="Tocar primera flor"></button>
-        <button class="flower-hotspot hot-2" data-flower="1" aria-label="Tocar segunda flor"></button>
-        <button class="flower-hotspot hot-3" data-flower="2" aria-label="Tocar tercera flor"></button>
-        <button class="flower-hotspot hot-4" data-flower="3" aria-label="Tocar cuarta flor"></button>
-        <button class="flower-hotspot hot-5" data-flower="4" aria-label="Tocar quinta flor"></button>
-        <button class="flower-hotspot hot-6" data-flower="5" aria-label="Tocar sexta flor"></button>
+
+        <img
+          src="./assets/gerberas-realistas.png"
+          alt="Ramo de seis gerberas"
+          id="gerberaImage"
+        >
+
+        <button type="button"
+                class="flower-hotspot hot-1"
+                data-flower="0"
+                aria-label="Primera flor"></button>
+
+        <button type="button"
+                class="flower-hotspot hot-2"
+                data-flower="1"
+                aria-label="Segunda flor"></button>
+
+        <button type="button"
+                class="flower-hotspot hot-3"
+                data-flower="2"
+                aria-label="Tercera flor"></button>
+
+        <button type="button"
+                class="flower-hotspot hot-4"
+                data-flower="3"
+                aria-label="Cuarta flor"></button>
+
+        <button type="button"
+                class="flower-hotspot hot-5"
+                data-flower="4"
+                aria-label="Quinta flor"></button>
+
+        <button type="button"
+                class="flower-hotspot hot-6"
+                data-flower="5"
+                aria-label="Sexta flor"></button>
+
       </div>
-      <p class="flower-hint">Toca cada flor y descubre lo que quiero decirte</p>
-      <p class="flower-phrase" id="flowerPhrase" aria-live="polite"></p>
+
+      <p class="flower-hint">
+        Toca cada flor y descubre lo que quiero decirte
+      </p>
+
+      <p class="flower-phrase"
+         id="flowerPhrase"
+         aria-live="polite"></p>
+
     </div>
-    <audio id="gerberaAudio" src="assets/gerberas.mp3" preload="auto"></audio>
-    <button type="button" class="sound-button" id="playAudio">Escuchar de nuevo</button>
+
+    <audio
+      id="gerberaAudio"
+      src="./assets/gerberas.mp3"
+      preload="auto">
+    </audio>
+
+    <button type="button"
+            class="sound-button"
+            id="playAudio">
+      Escuchar de nuevo
+    </button>
+
   </section>
+
 </main>
-<script src="./script.js?v=3" defer></script>
-</body></html>
+
+<script src="./script.js?v=4" defer></script>
+
+</body>
+</html>
