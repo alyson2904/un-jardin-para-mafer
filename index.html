@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17101b"><title>Para ti ♡</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+<section class="scene active paris" id="welcome">
+  <div class="paris-glow"></div><div class="eiffel"><i></i><b></b><span></span></div>
+  <div class="welcome-copy" aria-label="Nuestro primer mes"><span>NUESTRO</span><strong>primer mes</strong><small>una pequeña sorpresa para ti</small></div>
+  <button class="start" id="begin">Abrir sorpresa <span>→</span></button>
+</section>
+<section class="scene paris" id="game">
+  <header class="game-head"><span>UN PEQUEÑO RETO</span><b id="progress">1 / 5</b></header>
+  <img class="heroes" src="assets/ladybug-catnoir.png" alt="Ladybug y Cat Noir">
+  <div class="quiz-card">
+    <div class="quiz-meta"><span id="question-label">PREGUNTA 1</span><span>TIEMPO <b id="clock">15</b>s</span></div>
+    <h2 id="question">¿Cuál es el nombre de la identidad secreta de Ladybug?</h2>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+  </div>
+  <div class="game-bottom"><span>PUNTOS</span><strong id="score">0</strong></div>
+</section>
+<section class="scene beach" id="beach">
+  <div class="sunset"></div><div class="ocean"><div class="wave w1"></div><div class="wave w2"></div></div>
+  <div class="sand"></div>
+  <div class="sand-heart"><svg viewBox="0 0 300 230"><path d="M150 207 C118 176 20 116 27 65 C35 12 105 10 150 70 C195 10 265 12 273 65 C280 116 182 176 150 207Z"/></svg><span>Mi amor</span></div>
+  <article class="letter" id="letter">
+    <div class="letter-top">✦ PARA TI, MI AMOR ✦</div>
+    <h2>Para ti, mi amor</h2>
+    <div class="letter-body">
+      Quiero regalarte algo más que estas palabras. Quiero ofrecerte mi cariño, mi paciencia, mi tiempo y esa parte de mí que siempre va a querer verte feliz.<br><br>
+      Quizá no siempre encuentre las palabras exactas para demostrarte todo lo que siento, pero quiero que sepas que conmigo puedes ser tú, sin esconder tus días malos, tus miedos o tus inseguridades. No tienes que fingir que todo está bien, ni ser fuerte todo el tiempo. Si alguna vez el mundo se siente demasiado pesado, me gustaría poder ser ese pequeño lugar donde puedas descansar.<br><br>
+      Quiero llenarte de detalles, escucharte incluso cuando no sepas cómo explicar lo que sientes, celebrar tus alegrías y acompañarte en los días en los que no tengas tantas ganas de sonreír.<br><br>
+      No te prometo que todos los días serán perfectos, pero sí quiero darte un cariño sincero, de esos que no se van cuando las cosas se complican. Quiero cuidarte sin quitarte tu libertad, apoyarte sin cambiar quién eres y recordarte lo maravillosa que eres, incluso cuando tú misma lo olvides.<br><br>
+      Y si pudiera pedirle algo a la vida, sería que nunca te falten razones para sentirte amada, que recibas toda la ternura que mereces y que, entre tantas cosas bonitas que todavía te esperan, siempre encuentres motivos para sonreír.
+    </div>
+    <div class="sign">Con todo mi cariño, para ti ♡</div>
+  </article>
+  <button class="continue" id="toFlowers">Seguir <span>→</span></button>
+</section>
+<section class="scene flowers" id="flowers">
+  <div class="flower-sky"></div><p class="flower-caption" id="flowerCaption">Hay algo que quiero decirte...</p>
+  <div class="bouquet" id="bouquet">
+    <div class="stem s1"></div><div class="stem s2"></div><div class="stem s3"></div><div class="stem s4"></div><div class="stem s5"></div><div class="stem s6"></div>
+    <div class="gerbera g1"><i></i></div><div class="gerbera g2"><i></i></div><div class="gerbera g3"><i></i></div><div class="gerbera g4"><i></i></div><div class="gerbera g5"><i></i></div><div class="gerbera g6"><i></i></div>
+  </div>
+  <button class="replay" id="replay">Volver a vivir la sorpresa ↻</button>
+</section>
+</main>
+<audio id="gameAudio" src="assets/intro-juego.mp3" preload="auto"></audio>
+<audio id="flowerAudio" src="assets/gerberas.mp3" preload="auto"></audio>
+<script src="script.js"></script>
+</body></html>
